@@ -1,0 +1,12 @@
+# EventCheckpoint
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**consumer** | **string** |  | [default to null]
+**cursor** | **string** |  | [default to null]
+**updatedUnderscoreat** | **string** |  | [default to null]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -1,0 +1,354 @@
+# ElasticEmailInbox completion                               -*- shell-script -*-
+
+# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# !
+# ! Note:
+# !
+# ! THIS SCRIPT HAS BEEN AUTOMATICALLY GENERATED USING
+# ! openapi-generator (https://openapi-generator.tech)
+# ! FROM OPENAPI SPECIFICATION IN JSON.
+# !
+# ! Generator version: 7.27.0
+# !
+# !
+# ! System wide installation:
+# !
+# ! $ sudo cp ElasticEmailInbox.bash-completion /etc/bash-completion.d/ElasticEmailInbox
+# !
+# !
+# ! User home installation (add this line to .bash_profile):
+# !
+# ! [ -r ~/ElasticEmailInbox.bash-completion ] && source ~/ElasticEmailInbox.bash-completion
+# !
+# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+declare -A mime_type_abbreviations
+# text/*
+mime_type_abbreviations["text"]="text/plain"
+mime_type_abbreviations["html"]="text/html"
+mime_type_abbreviations["md"]="text/x-markdown"
+mime_type_abbreviations["csv"]="text/csv"
+mime_type_abbreviations["css"]="text/css"
+mime_type_abbreviations["rtf"]="text/rtf"
+# application/*
+mime_type_abbreviations["json"]="application/json"
+mime_type_abbreviations["xml"]="application/xml"
+mime_type_abbreviations["yaml"]="application/yaml"
+mime_type_abbreviations["js"]="application/javascript"
+mime_type_abbreviations["bin"]="application/octet-stream"
+mime_type_abbreviations["rdf"]="application/rdf+xml"
+# image/*
+mime_type_abbreviations["jpg"]="image/jpeg"
+mime_type_abbreviations["png"]="image/png"
+mime_type_abbreviations["gif"]="image/gif"
+mime_type_abbreviations["bmp"]="image/bmp"
+mime_type_abbreviations["tiff"]="image/tiff"
+
+
+#
+# Check if this is OSX, if so defined custom init_completion
+#
+if [[ `uname` =~ "Darwin" ]]; then
+    __osx_init_completion()
+    {
+        COMPREPLY=()
+        _get_comp_words_by_ref cur prev words cword
+    }
+fi
+
+_ElasticEmailInbox()
+{
+    local cur
+    local prev
+    local words
+    local cword
+
+    # The reference of currently selected REST operation
+    local operation=""
+
+    # The list of available operation in the REST service
+    # It's modelled as an associative array for efficient key lookup
+    declare -A operations
+    operations["batchUpdateConversations"]=1
+    operations["getConversation"]=1
+    operations["listConversations"]=1
+    operations["updateConversation"]=1
+    operations["createDomain"]=1
+    operations["deleteDomain"]=1
+    operations["getDomain"]=1
+    operations["getDomainConnect"]=1
+    operations["getDomainZoneFile"]=1
+    operations["listDomains"]=1
+    operations["verifyDomain"]=1
+    operations["getEventCheckpoint"]=1
+    operations["listEvents"]=1
+    operations["putEventCheckpoint"]=1
+    operations["createInbox"]=1
+    operations["deleteInbox"]=1
+    operations["getInbox"]=1
+    operations["listInboxes"]=1
+    operations["updateInbox"]=1
+    operations["addNote"]=1
+    operations["forwardMessage"]=1
+    operations["getMessage"]=1
+    operations["getMessageAttachment"]=1
+    operations["listConversationMessages"]=1
+    operations["replyToMessage"]=1
+    operations["sendEmail"]=1
+    operations["setMessageTags"]=1
+    operations["searchMessages"]=1
+    operations["listTags"]=1
+    operations["createWebhook"]=1
+    operations["deleteWebhook"]=1
+    operations["getWebhook"]=1
+    operations["listWebhookDeliveries"]=1
+    operations["listWebhooks"]=1
+    operations["redeliverWebhookDelivery"]=1
+    operations["rotateWebhookSecret"]=1
+    operations["testWebhook"]=1
+    operations["updateWebhook"]=1
+
+    # An associative array of operations to their parameters
+    # Only include path, query and header parameters
+    declare -A operation_parameters
+    operation_parameters["batchUpdateConversations"]="Idempotency-Key: "
+    operation_parameters["getConversation"]="conversation_id= "
+    operation_parameters["listConversations"]="inbox_id= status= channel_type= assignee_id= team_id= tag_id= is_spam= created_after= created_before= updated_after= updated_before= include_total= limit= cursor= "
+    operation_parameters["updateConversation"]="conversation_id= "
+    operation_parameters["createDomain"]="Idempotency-Key: "
+    operation_parameters["deleteDomain"]="domain= "
+    operation_parameters["getDomain"]="domain= "
+    operation_parameters["getDomainConnect"]="domain= "
+    operation_parameters["getDomainZoneFile"]="domain= "
+    operation_parameters["listDomains"]="status= limit= cursor= "
+    operation_parameters["verifyDomain"]="domain= Idempotency-Key: "
+    operation_parameters["getEventCheckpoint"]="consumer= "
+    operation_parameters["listEvents"]="after= since= types= inbox_id= limit= wait= "
+    operation_parameters["putEventCheckpoint"]="consumer= "
+    operation_parameters["createInbox"]="Idempotency-Key: "
+    operation_parameters["deleteInbox"]="inbox_id= "
+    operation_parameters["getInbox"]="inbox_id= "
+    operation_parameters["listInboxes"]="type= limit= cursor= "
+    operation_parameters["updateInbox"]="inbox_id= "
+    operation_parameters["addNote"]="conversation_id= Idempotency-Key: "
+    operation_parameters["forwardMessage"]="message_id= Idempotency-Key: "
+    operation_parameters["getMessage"]="message_id= include_notes= "
+    operation_parameters["getMessageAttachment"]="message_id= attachment_id= include_notes= "
+    operation_parameters["listConversationMessages"]="conversation_id= include_notes= limit= cursor= "
+    operation_parameters["replyToMessage"]="message_id= Idempotency-Key: "
+    operation_parameters["sendEmail"]="inbox_id= Idempotency-Key: "
+    operation_parameters["setMessageTags"]="message_id= "
+    operation_parameters["searchMessages"]=""
+    operation_parameters["listTags"]="limit= cursor= "
+    operation_parameters["createWebhook"]="Idempotency-Key: "
+    operation_parameters["deleteWebhook"]="webhook_id= "
+    operation_parameters["getWebhook"]="webhook_id= "
+    operation_parameters["listWebhookDeliveries"]="webhook_id= limit= cursor= "
+    operation_parameters["listWebhooks"]="limit= cursor= "
+    operation_parameters["redeliverWebhookDelivery"]="webhook_id= delivery_id= Idempotency-Key: "
+    operation_parameters["rotateWebhookSecret"]="webhook_id= Idempotency-Key: "
+    operation_parameters["testWebhook"]="webhook_id= Idempotency-Key: "
+    operation_parameters["updateWebhook"]="webhook_id= "
+
+    # An associative array of possible values for enum parameters
+    declare -A operation_parameters_enum_values
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["listConversations::is_spam"]="true false"
+    operation_parameters_enum_values["listConversations::include_total"]="true false"
+    operation_parameters_enum_values["getMessage::include_notes"]="true false"
+    operation_parameters_enum_values["getMessage::include_notes"]="true false"
+    operation_parameters_enum_values["getMessageAttachment::include_notes"]="true false"
+    operation_parameters_enum_values["getMessageAttachment::include_notes"]="true false"
+    operation_parameters_enum_values["getMessageAttachment::include_notes"]="true false"
+    operation_parameters_enum_values["listConversationMessages::include_notes"]="true false"
+    operation_parameters_enum_values["listConversationMessages::include_notes"]="true false"
+    operation_parameters_enum_values["listConversationMessages::include_notes"]="true false"
+    operation_parameters_enum_values["listConversationMessages::include_notes"]="true false"
+
+    #
+    # Check if this is OSX and use special __osx_init_completion function
+    #
+    if [[ `uname` =~ "Darwin" ]]; then
+        __osx_init_completion || return
+    else
+        _init_completion -s || return
+    fi
+
+
+    # Check if operation is already in the command line provided
+    for word in "${words[@]}"; do
+        if [[ -n $word && ${operations[$word]} ]]; then
+            operation="${word}"
+        fi
+    done
+
+    if [[ -z $operation ]]; then
+        case $prev in
+            --ciphers|--connect-timeout|-C|--continue-at|-F|--form|--form-string|\
+            --ftp-account|--ftp-alternative-to-user|-P|--ftp-port|-H|--header|-h|\
+            --help|--hostpubmd5|--keepalive-time|--krb|--limit-rate|--local-port|\
+            --mail-from|--mail-rcpt|--max-filesize|--max-redirs|-m|--max-time|\
+            --pass|--proto|--proto-redir|--proxy-user|--proxy1.0|-Q|--quote|-r|\
+            --range|-X|--request|--retry|--retry-delay|--retry-max-time|\
+            --socks5-gssapi-service|-t|--telnet-option|--tftp-blksize|-z|\
+            --time-cond|--url|-u|--user|-A|--user-agent|-V|--version|-w|\
+            --write-out|--resolve|--tlsuser|--tlspassword|--about)
+                return
+                ;;
+            -K|--config|-b|--cookie|-c|--cookie-jar|-D|--dump-header|--egd-file|\
+            --key|--libcurl|-o|--output|--random-file|-T|--upload-file|--trace|\
+            --trace-ascii|--netrc-file)
+                _filedir
+                return
+                ;;
+            --cacert|-E|--cert)
+                _filedir '@(c?(e)rt|cer|pem|der)'
+                return
+                ;;
+            --capath)
+                _filedir -d
+                return
+                ;;
+            --cert-type|--key-type)
+                COMPREPLY=( $( compgen -W 'DER PEM ENG' -- "$cur" ) )
+                return
+                ;;
+            --crlfile)
+                _filedir crl
+                return
+                ;;
+            -d|--data|--data-ascii|--data-binary|--data-urlencode)
+                if [[ $cur == \@* ]]; then
+                    cur=${cur:1}
+                    _filedir
+                    COMPREPLY=( "${COMPREPLY[@]/#/@}" )
+                fi
+                return
+                ;;
+            --delegation)
+                COMPREPLY=( $( compgen -W 'none policy always' -- "$cur" ) )
+                return
+                ;;
+            --engine)
+                COMPREPLY=( $( compgen -W 'list' -- "$cur" ) )
+                return
+                ;;
+            --ftp-method)
+                COMPREPLY=( $( compgen -W 'multicwd nocwd singlecwd' -- "$cur" ) )
+                return
+                ;;
+            --ftp-ssl-ccc-mode)
+                COMPREPLY=( $( compgen -W 'active passive' -- "$cur" ) )
+                return
+                ;;
+            --interface)
+                _available_interfaces -a
+                return
+                ;;
+            -x|--proxy|--socks4|--socks4a|--socks5|--socks5-hostname)
+                _known_hosts_real
+                return
+                ;;
+            --pubkey)
+                _filedir pub
+                return
+                ;;
+            --stderr)
+                COMPREPLY=( $( compgen -W '-' -- "$cur" ) )
+                _filedir
+                return
+                ;;
+            --tlsauthtype)
+                COMPREPLY=( $( compgen -W 'SRP' -- "$cur" ) )
+                return
+                ;;
+            --host)
+                COMPREPLY=( $( compgen -W 'http:// https://' -- "$cur" ) )
+                return
+                ;;
+            -ct|--content-type|-ac|--accept)
+                COMPREPLY=( $( compgen -W '${!mime_type_abbreviations[*]}' -- "$cur" ) )
+                return
+                ;;
+        esac
+    fi
+
+    #
+    # Complete the server address based on ~/.ssh/known_hosts
+    # and ~/.ssh/config
+    #
+    local prefix=${COMP_WORDS[COMP_CWORD-2]}
+    local colon=${COMP_WORDS[COMP_CWORD-1]}
+    if [[ "$colon" == ":" && ( $prefix == "https" || $prefix == "http" ) ]]; then
+        COMPREPLY=()
+        local comp_ssh_hosts=`[[ -f ~/.ssh/known_hosts ]] && \
+                              ( cat ~/.ssh/known_hosts | \
+                              grep '^[a-zA-Z0-9]' | \
+                              cut -f 1 -d ' ' | \
+                              sed -e s/,.*//g | \
+                              grep -v ^# | \
+                              uniq | \
+                              grep -v "\[" ) ;
+                              [[ -f ~/.ssh/config ]] && \
+                              ( cat ~/.ssh/config | \
+                              grep "^Host " | \
+                              awk '{print $2}' )`
+        COMPREPLY=( $( compgen -P '//' -W '${comp_ssh_hosts}' -- "${cur:2}") )
+        return
+    fi
+
+    #
+    # Complete the ElasticEmailInbox and cURL's arguments
+    #
+    if [[ $cur == -* ]]; then
+        COMPREPLY=( $( compgen -W '$(_parse_help curl) $(_parse_help $1)' -- "$cur" ) )
+        return
+    fi
+
+    #
+    # If the argument starts with a letter this could be either an operation
+    # or an operation parameter
+    # When $cur is empty, suggest the list of operations by default
+    #
+    if [[ $cur =~ ^[A-Za-z_0-9]* ]]; then
+        # If operation has not been yet selected, suggest the list of operations
+        # otherwise suggest arguments of this operation as declared in the
+        # OpenAPI specification
+        if [[ -z $operation ]]; then
+            COMPREPLY=( $(compgen -W '${!operations[*]}' -- ${cur}) )
+        else
+            COMPREPLY=( $(compgen -W '${operation_parameters[$operation]}' -- ${cur}) )
+            compopt -o nospace
+        fi
+        return
+    fi
+
+} &&
+complete -F _ElasticEmailInbox ElasticEmailInbox
+
+# ex: ts=4 sw=4 et filetype=sh
